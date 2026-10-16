@@ -1,0 +1,415 @@
+{%- liquid
+  assign facebook_url = section.settings.facebook_url | default: settings.social_facebook_link
+  assign instagram_url = section.settings.instagram_url | default: settings.social_instagram_link
+  if facebook_url == blank
+    assign facebook_url = 'https://www.facebook.com'
+  endif
+  if instagram_url == blank
+    assign instagram_url = 'https://www.instagram.com'
+  endif
+  assign contact_page = pages.contact
+  assign best_sellers = collections['best-sellers']
+-%}
+
+<footer class="norevaa-footer">
+  <div class="norevaa-footer__accent" aria-hidden="true"></div>
+  <div class="page-width norevaa-footer__inner">
+    <div class="norevaa-footer__grid">
+      <div class="norevaa-footer__brand">
+        <a class="norevaa-footer__logo" href="{{ routes.root_url }}">
+          {% render 'norevaa-logo', variant: 'logo', color: 'yellow', width: 92, loading: 'lazy' %}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="norevaa-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+        <div class="norevaa-footer__social">
+          <p class="norevaa-footer__social-label">{{ 'sections.norevaa_footer.follow' | t }}</p>
+          <ul class="norevaa-footer__social-list" role="list">
+            <li>
+              <a
+                class="norevaa-footer__social-link"
+                href="{{ facebook_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{ 'general.social.links.facebook' | t }}"
+              >
+                {% render 'icon-facebook' %}
+              </a>
+            </li>
+            <li>
+              <a
+                class="norevaa-footer__social-link"
+                href="{{ instagram_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{ 'general.social.links.instagram' | t }}"
+              >
+                {% render 'icon-instagram' %}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <nav class="norevaa-footer__nav" aria-label="{{ 'sections.norevaa_footer.shop' | t }}">
+        <h2 class="norevaa-footer__heading">{{ 'sections.norevaa_footer.shop' | t }}</h2>
+        <ul class="norevaa-footer__links" role="list">
+          <li>
+            <a href="{{ routes.root_url }}">{{ 'sections.norevaa_footer.home' | t }}</a>
+          </li>
+          <li>
+            <a href="{{ routes.all_products_collection_url }}">{{ 'sections.norevaa_footer.catalog' | t }}</a>
+          </li>
+          {%- if best_sellers != blank -%}
+            <li>
+              <a href="{{ best_sellers.url }}">{{ best_sellers.title | escape }}</a>
+            </li>
+          {%- endif -%}
+          {%- if contact_page != blank -%}
+            <li>
+              <a href="{{ contact_page.url }}">{{ contact_page.title | escape }}</a>
+            </li>
+          {%- else -%}
+            <li>
+              <a href="/pages/contact">{{ 'sections.norevaa_footer.contact' | t }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <nav class="norevaa-footer__nav" aria-label="{{ 'sections.norevaa_footer.policies' | t }}">
+        <h2 class="norevaa-footer__heading">{{ 'sections.norevaa_footer.policies' | t }}</h2>
+        <ul class="norevaa-footer__links" role="list">
+          <li>
+            <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">
+              {{ shop.privacy_policy.title | default: 'Privacy policy' | escape }}
+            </a>
+          </li>
+          <li>
+            <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">
+              {{ shop.refund_policy.title | default: 'Refund policy' | escape }}
+            </a>
+          </li>
+          <li>
+            <a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">
+              {{ shop.shipping_policy.title | default: 'Shipping policy' | escape }}
+            </a>
+          </li>
+          <li>
+            <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">
+              {{ shop.terms_of_service.title | default: 'Terms of service' | escape }}
+            </a>
+          </li>
+          {%- if shop.subscription_policy != blank -%}
+            <li>
+              <a href="{{ shop.subscription_policy.url }}">{{ shop.subscription_policy.title | escape }}</a>
+            </li>
+          {%- endif -%}
+          {%- if shop.legal_notice != blank -%}
+            <li>
+              <a href="{{ shop.legal_notice.url }}">{{ shop.legal_notice.title | escape }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <div class="norevaa-footer__nav">
+        <h2 class="norevaa-footer__heading">{{ 'sections.norevaa_footer.contact' | t }}</h2>
+        {%- if section.settings.contact_note != blank -%}
+          <p class="norevaa-footer__note">{{ section.settings.contact_note | escape }}</p>
+        {%- endif -%}
+        <ul class="norevaa-footer__links" role="list">
+          {%- liquid
+            assign footer_email = section.settings.contact_email | strip
+            if footer_email == blank
+              assign footer_email = 'd35347926@gmail.com'
+            endif
+          -%}
+          <li>
+            <a href="mailto:{{ footer_email }}">{{ footer_email }}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="norevaa-footer__bottom">
+      <p class="norevaa-footer__legal">
+        <span>&copy; {{ 'now' | date: '%Y' }}, {%- capture norevaa_shop_name -%}{% render 'norevaa-brand-text', text: shop.name %}{%- endcapture -%}{{ norevaa_shop_name | escape }}</span>
+        <span class="norevaa-footer__dot" aria-hidden="true"></span>
+        <span>
+          {{ 'sections.norevaa_footer.designed_by' | t }}
+          <a class="norevaa-footer__credit" href="https://orcaad.com" target="_blank" rel="noopener noreferrer"
+            >OrcaAd</a
+          >
+        </span>
+      </p>
+      {%- liquid
+        assign payment_types = shop.enabled_payment_types
+        if payment_types.size == 0
+          assign payment_types = 'visa,master,paypal,apple_pay,shopify_pay,google_pay' | split: ','
+        endif
+      -%}
+      <ul class="norevaa-footer__payments" aria-label="{{ 'sections.footer.payment' | t }}">
+        {%- for type in payment_types -%}
+          <li class="norevaa-footer__payments-item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .norevaa-footer {
+    position: relative;
+    color: #fff;
+    background: #100f0d;
+  }
+
+  .section-norevaa-footer {
+    margin: 0;
+  }
+
+  .norevaa-footer__accent {
+    height: 0.4rem;
+    background: linear-gradient(90deg, #f14a1c 0%, #f8f234 52%, #f14a1c 100%);
+  }
+
+  .norevaa-footer .page-width.norevaa-footer__inner {
+    max-width: 1180px;
+    padding-top: 104px;
+    padding-bottom: 64px;
+  }
+
+  .norevaa-footer__grid {
+    display: grid;
+    gap: 56px 32px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(248, 242, 52, 0.16);
+  }
+
+  .norevaa-footer__logo {
+    display: inline-block;
+  }
+
+  .norevaa-footer__logo img {
+    display: block;
+    width: 92px;
+    height: auto;
+  }
+
+  .norevaa-footer__tagline {
+    max-width: 22rem;
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .norevaa-footer__social {
+    margin-top: 48px;
+  }
+
+  .norevaa-footer__social-label {
+    margin: 0 0 14px;
+    color: #f8f234;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .norevaa-footer__social-list {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .norevaa-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    color: #100f0d;
+    background: #f8f234;
+    border-radius: 50%;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .norevaa-footer__social-link .icon,
+  .norevaa-footer__social-link svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .norevaa-footer__social-link:hover {
+    color: #fff;
+    background: #f14a1c;
+    transform: translateY(-2px);
+  }
+
+  .norevaa-footer__heading {
+    margin: 0 0 22px;
+    color: #f8f234;
+    font-size: 18px !important;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .norevaa-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .norevaa-footer__links a {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 18px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .norevaa-footer__links a:hover {
+    color: #f14a1c;
+  }
+
+  .norevaa-footer__note {
+    margin: 0 0 16px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .norevaa-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+
+  .norevaa-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 15px;
+    gap: 0.45rem 0.7rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.4;
+  }
+
+  .norevaa-footer__dot {
+    width: 0.28rem;
+    height: 0.28rem;
+    background: #f14a1c;
+    border-radius: 50%;
+  }
+
+  .norevaa-footer__credit {
+    color: #f8f234;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .norevaa-footer__credit:hover {
+    color: #f14a1c;
+  }
+
+  .norevaa-footer__payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .norevaa-footer__payments-item {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    list-style-type: none;
+  }
+
+  .norevaa-footer__payments svg {
+    display: block;
+    width: 4rem;
+    height: auto;
+  }
+
+  @media screen and (min-width: 750px) {
+    .norevaa-footer .page-width.norevaa-footer__inner {
+      padding-top: 152px;
+      padding-bottom: 80px;
+    }
+
+    .norevaa-footer__grid {
+      grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+      gap: 72px 56px;
+      padding-bottom: 88px;
+    }
+
+    .norevaa-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .norevaa-footer__social-link {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Norevaa footer",
+  "class": "section-norevaa-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Great finds. Better everyday."
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "d35347926@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_note",
+      "label": "Contact note",
+      "default": "We usually reply within one business day."
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram"
+    }
+  ]
+}
+{% endschema %}

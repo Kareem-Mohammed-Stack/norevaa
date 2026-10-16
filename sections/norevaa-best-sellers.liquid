@@ -1,0 +1,253 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nbs-pad-top: {{ section.settings.padding_top }}px;
+    --nbs-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --nbs-cols: {{ section.settings.columns_desktop }};
+    --nbs-eyebrow: {{ section.settings.eyebrow_color }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign featured_collection = section.settings.collection
+  assign products_limit = section.settings.products_to_show
+-%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<div class="norevaa-best-sellers color-{{ section.settings.color_scheme }}">
+  <div class="page-width norevaa-best-sellers__inner">
+    <header class="norevaa-best-sellers__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="norevaa-best-sellers__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="norevaa-best-sellers__title">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="norevaa-best-sellers__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    <ul class="norevaa-best-sellers__grid" role="list">
+      {%- if featured_collection != blank and featured_collection.products_count > 0 -%}
+        {%- for product in featured_collection.products limit: products_limit -%}
+          {%- liquid
+            assign image_loading = 'lazy'
+            if forloop.index <= 4
+              assign image_loading = 'eager'
+            endif
+          -%}
+          <li class="norevaa-best-sellers__item">
+            {% render 'norevaa-product-card', product: product, index: forloop.index, loading: image_loading, section_id: section.id %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li class="norevaa-best-sellers__item">
+            {% render 'norevaa-product-card', index: i %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if featured_collection != blank -%}
+      <div class="norevaa-best-sellers__footer">
+        <a class="norevaa-best-sellers__view-all" href="{{ featured_collection.url }}">
+          <span>{{ 'sections.featured_collection.view_all' | t }}</span>
+          {% render 'icon-arrow' %}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .norevaa-best-sellers {
+    padding-top: var(--nbs-pad-top, 48px);
+    padding-bottom: var(--nbs-pad-bottom, 56px);
+    background: #fff;
+  }
+
+  .norevaa-best-sellers__inner {
+    max-width: 1180px;
+  }
+
+  .norevaa-best-sellers__header {
+    text-align: center;
+    max-width: 36rem;
+    margin: 0 auto 2.1rem;
+  }
+
+  body .norevaa-best-sellers .norevaa-best-sellers__eyebrow {
+    margin: 0 0 0.55rem;
+    color: var(--nbs-eyebrow, #f14a1c);
+    font-size: 14px !important;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .norevaa-best-sellers__title {
+    margin: 0;
+    color: #100f0d;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .norevaa-best-sellers__subtitle {
+    margin: 0.7rem 0 0;
+    color: rgba(16, 15, 13, 0.62);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .norevaa-best-sellers__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .norevaa-best-sellers__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.6rem;
+  }
+
+  .norevaa-best-sellers__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.2rem 0;
+    color: #f14a1c;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .norevaa-best-sellers__view-all .icon {
+    width: 0.9rem;
+    color: #f14a1c;
+    transition: transform 160ms ease;
+  }
+
+  .norevaa-best-sellers__view-all:hover {
+    color: #100f0d;
+  }
+
+  .norevaa-best-sellers__view-all:hover .icon {
+    color: #100f0d;
+    transform: translateX(4px);
+  }
+
+  @media screen and (min-width: 750px) {
+    .norevaa-best-sellers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .norevaa-best-sellers__grid {
+      grid-template-columns: repeat(var(--nbs-cols, 4), minmax(0, 1fr));
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Norevaa best sellers",
+  "tag": "section",
+  "class": "section-norevaa-best-sellers",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Customer favorites"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Best sellers"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "The pieces people keep coming back for."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "Desktop columns"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#F14A1C"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Norevaa best sellers"
+    }
+  ]
+}
+{% endschema %}

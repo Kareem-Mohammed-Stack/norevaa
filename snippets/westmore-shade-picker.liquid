@@ -1,0 +1,53 @@
+{%- comment -%}
+  Westmore shade picker for the cart drawer.
+  Accepts:
+  - item: {Object} cart line item
+{%- endcomment -%}
+
+<div
+  class="westmore-shade-picker"
+  data-westmore-picker
+  data-line="{{ item.index | plus: 1 }}"
+  data-qty="{{ item.quantity }}"
+  data-current-variant="{{ item.variant.id }}"
+>
+  <p class="westmore-shade-picker__legend">
+    Color:
+    <span class="westmore-shade-picker__selected">{{ item.variant.option1 }}</span>
+  </p>
+  <fieldset class="westmore-shade-picker__swatches">
+    {%- for variant in item.product.variants -%}
+      {%- capture shade_image_url -%}{%- render 'westmore-shade-image', value: variant.option1 -%}{%- endcapture -%}
+      {%- assign shade_image_url = shade_image_url | strip -%}
+      {%- assign input_id = 'westmore-shade-' | append: item.key | append: '-' | append: forloop.index0 | replace: ':', '-' -%}
+      <input
+        type="radio"
+        id="{{ input_id }}"
+        name="westmore-shade-{{ item.key | replace: ':', '-' }}"
+        form="westmore-shade-unattached"
+        value="{{ variant.id }}"
+        data-westmore-shade
+        data-shade-value="{{ variant.option1 | escape }}"
+        data-line="{{ item.index | plus: 1 }}"
+        {% if variant.id == item.variant.id %}
+          checked
+        {% endif %}
+      >
+      <label
+        class="westmore-shade-picker__swatch{% if variant.id == item.variant.id %} is-active{% endif %}"
+        for="{{ input_id }}"
+        data-shade-src="{{ shade_image_url }}"
+      >
+        <img
+          class="westmore-shade-picker__image"
+          src="{{ shade_image_url }}"
+          alt="{{ variant.option1 | escape }}"
+          width="1024"
+          height="1536"
+          loading="lazy"
+        >
+        <span class="visually-hidden">{{ variant.option1 }}</span>
+      </label>
+    {%- endfor -%}
+  </fieldset>
+</div>

@@ -1,0 +1,110 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nli-pad-top: {{ section.settings.padding_top }}px;
+    --nli-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign mobile_field = product.metafields.custom.landing_images
+  assign desktop_field = product.metafields.custom.landing_images_desktop
+  assign has_mobile = false
+  assign has_desktop = false
+  if mobile_field.value != blank
+    assign has_mobile = true
+  endif
+  if desktop_field.value != blank
+    assign has_desktop = true
+  endif
+-%}
+
+{%- if has_mobile or has_desktop -%}
+  <section class="norevaa-landing-images" aria-label="{{ product.title | escape }}">
+    {%- if has_mobile and has_desktop -%}
+      {%- render 'norevaa-landing-images-set', field: mobile_field, product: product, modifier: 'mobile' -%}
+      {%- render 'norevaa-landing-images-set', field: desktop_field, product: product, modifier: 'desktop' -%}
+    {%- elsif has_desktop -%}
+      {%- render 'norevaa-landing-images-set', field: desktop_field, product: product -%}
+    {%- else -%}
+      {%- render 'norevaa-landing-images-set', field: mobile_field, product: product -%}
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .norevaa-landing-images {
+    padding-top: var(--nli-pad-top, 0);
+    padding-bottom: var(--nli-pad-bottom, 0);
+    background: #fff;
+  }
+
+  .norevaa-landing-images__item {
+    margin: 0;
+    line-height: 0;
+  }
+
+  .norevaa-landing-images__image {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    .norevaa-landing-images__set--desktop {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .norevaa-landing-images__set--mobile {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Norevaa landing images",
+  "tag": "section",
+  "class": "section-norevaa-landing-images",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Mobile uses custom.landing_images. Desktop (750px and up) uses custom.landing_images_desktop, or the mobile images if that metafield is empty."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Norevaa landing images"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,180 @@
+{%- liquid
+  assign home_active = false
+  assign all_active = false
+  assign contact_active = false
+  assign categories_active = false
+
+  if request.page_type == 'index'
+    assign home_active = true
+  endif
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign all_active = true
+  endif
+  if request.page_type == 'page' and page.handle == 'contact'
+    assign contact_active = true
+  endif
+  if request.page_type == 'collection' and collection.handle != 'all' and collection.handle != 'frontpage'
+    assign categories_active = true
+  endif
+-%}
+
+<nav class="header__inline-menu norevaa-nav" data-norevaa-categories-nav aria-label="Primary">
+  <ul class="norevaa-nav__list" role="list">
+    <li class="norevaa-nav__item">
+      <a
+        class="norevaa-nav__link{% if home_active %} is-active{% endif %}"
+        href="{{ routes.root_url }}"
+        {% if home_active %}aria-current="page"{% endif %}
+      >
+        Home
+      </a>
+    </li>
+    <li class="norevaa-nav__item norevaa-nav__item--dropdown" data-norevaa-nav-trigger>
+      <button
+        class="norevaa-nav__link{% if categories_active %} is-active{% endif %}"
+        type="button"
+        aria-expanded="false"
+        aria-controls="NorevaaCategoriesMenu"
+        aria-haspopup="true"
+      >
+        <svg class="norevaa-nav__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="11.5" y="2" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="2" y="11.5" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+        </svg>
+        <span>Categories</span>
+      </button>
+    </li>
+    <li class="norevaa-nav__item">
+      <a
+        class="norevaa-nav__link{% if all_active %} is-active{% endif %}"
+        href="{{ routes.all_products_collection_url }}"
+        {% if all_active %}aria-current="page"{% endif %}
+      >
+        All Products
+      </a>
+    </li>
+    <li class="norevaa-nav__item">
+      <a
+        class="norevaa-nav__link{% if contact_active %} is-active{% endif %}"
+        href="{{ pages.contact.url | default: '/pages/contact' }}"
+        {% if contact_active %}aria-current="page"{% endif %}
+      >
+        Contact
+      </a>
+    </li>
+  </ul>
+
+  <div
+    class="norevaa-nav__mega"
+    id="NorevaaCategoriesMenu"
+    role="region"
+    aria-label="Categories"
+    aria-hidden="true"
+  >
+    <div class="norevaa-nav__mega-inner page-width">
+      <ul class="norevaa-nav__mega-grid" role="list">
+        {% render 'norevaa-categories-menu-items', variant: 'mega' %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  (() => {
+    const nav = document.querySelector('[data-norevaa-categories-nav]');
+    if (!nav || nav.dataset.norevaaNavReady === 'true') return;
+    nav.dataset.norevaaNavReady = 'true';
+
+    const trigger = nav.querySelector('[data-norevaa-nav-trigger]');
+    const button = trigger?.querySelector('button');
+    const mega = nav.querySelector('#NorevaaCategoriesMenu');
+    const headerWrapper = document.querySelector('.section-header .header-wrapper');
+    if (!trigger || !button || !mega || !headerWrapper) return;
+
+    const desktopMedia = window.matchMedia('(min-width: 990px)');
+    let closeTimer = null;
+
+    const isDesktop = () => desktopMedia.matches;
+
+    const isInteractiveTarget = (target) => {
+      if (!target) return false;
+      return trigger.contains(target) || mega.contains(target);
+    };
+
+    const syncPosition = () => {
+      const bottom = headerWrapper.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--norevaa-header-bottom', `${bottom}px`);
+    };
+
+    const close = () => {
+      clearTimeout(closeTimer);
+      nav.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+      mega.setAttribute('aria-hidden', 'true');
+    };
+
+    const open = () => {
+      if (!isDesktop()) return;
+      clearTimeout(closeTimer);
+      syncPosition();
+      nav.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true');
+      mega.setAttribute('aria-hidden', 'false');
+    };
+
+    const scheduleClose = () => {
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(close, 140);
+    };
+
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      nav.classList.contains('is-open') ? close() : open();
+    });
+
+    [trigger, mega].forEach((element) => {
+      element.addEventListener('mouseenter', open);
+      element.addEventListener('mouseleave', scheduleClose);
+    });
+
+    nav.addEventListener('focusin', (event) => {
+      if (isInteractiveTarget(event.target)) open();
+    });
+
+    nav.addEventListener('focusout', (event) => {
+      if (!isInteractiveTarget(event.relatedTarget)) scheduleClose();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!isInteractiveTarget(event.target)) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      close();
+      if (isInteractiveTarget(document.activeElement)) button.blur();
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (nav.classList.contains('is-open')) syncPosition();
+      },
+      { passive: true }
+    );
+
+    const handleViewportChange = () => {
+      if (!isDesktop()) {
+        close();
+        return;
+      }
+      if (nav.classList.contains('is-open')) syncPosition();
+    };
+
+    window.addEventListener('resize', handleViewportChange);
+    desktopMedia.addEventListener('change', handleViewportChange);
+  })();
+</script>

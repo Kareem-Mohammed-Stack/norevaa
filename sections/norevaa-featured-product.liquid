@@ -1,0 +1,427 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --nfp-pad-top: {{ section.settings.padding_top }}px;
+    --nfp-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --nfp-eyebrow: {{ section.settings.eyebrow_color }};
+    --nfp-bg: {{ section.settings.background }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections['best-sellers']
+  endif
+  assign pick_limit = section.settings.products_to_sample | default: 8
+-%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<section class="norevaa-featured" data-norevaa-random-product>
+  <div class="page-width norevaa-featured__inner">
+    {%- if source != blank and source.products_count > 0 -%}
+      {%- assign shown_first = false -%}
+      {%- for product in source.products limit: pick_limit -%}
+        {%- liquid
+          assign card_image = nil
+          if product.featured_media
+            assign card_image = product.featured_media.preview_image
+          elsif product.featured_image
+            assign card_image = product.featured_image
+          endif
+          assign save_percent = 0
+          if product.compare_at_price > product.price
+            assign save_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+          endif
+          assign product_excerpt = product.description | strip_html | replace: 'Sollora', 'Norevaa' | replace: 'SOLLORA', 'Norevaa' | replace: 'sollora', 'Norevaa' | truncate: 180
+          assign featured_form_id = 'norevaa-featured-form-' | append: section.id | append: '-' | append: product.id
+        -%}
+        {%- capture norevaa_featured_title -%}{% render 'norevaa-brand-text', text: product.title %}{%- endcapture -%}
+        <article
+          class="norevaa-featured__item"
+          data-norevaa-pick
+          {% if shown_first %}hidden{% endif %}
+        >
+          {%- assign shown_first = true -%}
+          <div class="norevaa-featured__media">
+            {%- if save_percent > 0 and template.name != 'index' -%}
+              <span class="norevaa-featured__badge">
+                {{ 'sections.norevaa_best_sellers.save_badge' | t: percent: save_percent }}
+              </span>
+            {%- endif -%}
+            {%- if card_image -%}
+              {{
+                card_image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'norevaa-featured__image',
+                  loading: 'lazy',
+                  widths: '600, 900, 1200',
+                  sizes: '(min-width: 990px) 42vw, 92vw',
+                  alt: norevaa_featured_title
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'norevaa-featured__placeholder' }}
+            {%- endif -%}
+          </div>
+          <div class="norevaa-featured__copy">
+            {%- if section.settings.eyebrow != blank -%}
+              <p class="norevaa-featured__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.title != blank -%}
+              <p class="norevaa-featured__kicker">{{ section.settings.title | escape }}</p>
+            {%- endif -%}
+            <h2 class="norevaa-featured__name">
+              <a href="{{ product.url }}">{{ norevaa_featured_title | escape }}</a>
+            </h2>
+            <div class="norevaa-featured__price">
+              {%- if product.compare_at_price > product.price -%}
+                <span class="norevaa-featured__sale">{{ product.price | money }}</span>
+                <s class="norevaa-featured__compare">{{ product.compare_at_price | money }}</s>
+                <span class="norevaa-featured__save-badge" style="background: #f14a1c; color: #fff; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 1.2rem; font-weight: normal; margin-left: 0.5rem;">Save {{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round }}%</span>
+              {%- else -%}
+                <span class="norevaa-featured__sale">{{ product.price | money }}</span>
+              {%- endif -%}
+            </div>
+            {%- if product_excerpt != blank -%}
+              <p class="norevaa-featured__excerpt">{{ product_excerpt | escape }}</p>
+            {%- endif -%}
+            <div class="norevaa-featured__actions">
+              {%- if product.available == false -%}
+                <span class="norevaa-featured__atc norevaa-featured__atc--disabled" aria-disabled="true">
+                  {{ 'products.product.sold_out' | t }}
+                </span>
+              {%- elsif product.has_only_default_variant -%}
+                <product-form class="norevaa-featured__form" data-section-id="{{ section.id }}">
+                  {%- form 'product', product, id: featured_form_id, class: 'norevaa-featured__form-inner', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" class="product-variant-id">
+                    <button type="submit" name="add" class="norevaa-featured__atc" aria-haspopup="dialog">
+                      <span>{{ 'products.product.add_to_cart' | t }}</span>
+                      {%- render 'loading-spinner' -%}
+                    </button>
+                  {%- endform -%}
+                </product-form>
+              {%- else -%}
+                <a class="norevaa-featured__atc" href="{{ product.url }}">
+                  {{ 'products.product.choose_options' | t }}
+                </a>
+              {%- endif -%}
+              <a class="norevaa-featured__details" href="{{ product.url }}">
+                {{ 'products.product.view_full_details' | t }}
+              </a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- else -%}
+      <article class="norevaa-featured__item">
+        <div class="norevaa-featured__media">
+          {{ 'product-1' | placeholder_svg_tag: 'norevaa-featured__placeholder' }}
+        </div>
+        <div class="norevaa-featured__copy">
+          <p class="norevaa-featured__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          <p class="norevaa-featured__kicker">{{ section.settings.title | escape }}</p>
+          <h2 class="norevaa-featured__name">{{ 'sections.norevaa_best_sellers.onboarding_title' | t }}</h2>
+          <div class="norevaa-featured__price">
+            <span class="norevaa-featured__sale">{{ 1999 | money }}</span>
+          </div>
+          <p class="norevaa-featured__excerpt">{{ 'sections.norevaa_featured_product.onboarding_excerpt' | t }}</p>
+        </div>
+      </article>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .norevaa-featured {
+    padding-top: var(--nfp-pad-top, 48px);
+    padding-bottom: var(--nfp-pad-bottom, 56px);
+    background: var(--nfp-bg, #fdfbc2);
+  }
+
+  .norevaa-featured__inner {
+    max-width: 1180px;
+  }
+
+  .norevaa-featured__item {
+    display: grid;
+    gap: 1.6rem;
+    align-items: center;
+  }
+
+  .norevaa-featured__item[hidden] {
+    display: none;
+  }
+
+  .norevaa-featured__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.15rem;
+    background: #100f0d;
+  }
+
+  .norevaa-featured__image,
+  .norevaa-featured__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  .norevaa-featured__badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 1;
+    padding: 0.38rem 0.7rem;
+    color: #fff;
+    background: #f14a1c;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .norevaa-featured__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 36rem;
+  }
+
+  .norevaa-featured__eyebrow {
+    margin: 0 0 0.45rem;
+    color: var(--nfp-eyebrow, #f14a1c);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .norevaa-featured__kicker {
+    margin: 0 0 0.55rem;
+    color: #100f0d;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .norevaa-featured__name {
+    margin: 0;
+    color: #100f0d;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .norevaa-featured__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .norevaa-featured__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.7rem;
+    margin-top: 0.85rem;
+  }
+
+  .norevaa-featured__sale {
+    color: #100f0d;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .norevaa-featured__compare {
+    color: #f14a1c;
+    font-size: 18px;
+  }
+
+  .norevaa-featured__excerpt {
+    margin: 0.85rem 0 0;
+    color: rgba(16, 15, 13, 0.72);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .norevaa-featured__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 22rem;
+    margin-top: 1.35rem;
+  }
+
+  .norevaa-featured__form,
+  .norevaa-featured__form-inner {
+    margin: 0;
+    width: 100%;
+  }
+
+  .norevaa-featured__atc {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 4.8rem;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    background: #f14a1c;
+    border: 0;
+    border-radius: 0.85rem;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .norevaa-featured__atc:hover {
+    color: #100f0d;
+    background: #f8f234;
+  }
+
+  .norevaa-featured__atc:disabled,
+  .norevaa-featured__atc--disabled {
+    color: rgba(16, 15, 13, 0.55);
+    background: rgba(16, 15, 13, 0.12);
+    cursor: not-allowed;
+    pointer-events: auto;
+  }
+
+  .norevaa-featured__atc .loading__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  .norevaa-featured__atc.loading span:first-child {
+    visibility: hidden;
+  }
+
+  .norevaa-featured__details {
+    color: #f14a1c;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .norevaa-featured__details:hover {
+    color: #100f0d;
+  }
+
+  @media screen and (min-width: 750px) {
+    .norevaa-featured__item {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3.2rem;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  const initNorevaaRandomProduct = () => {
+    document.querySelectorAll('[data-norevaa-random-product]').forEach((root) => {
+      const items = Array.from(root.querySelectorAll('[data-norevaa-pick]'));
+      if (items.length < 2) return;
+      const pick = Math.floor(Math.random() * items.length);
+      items.forEach((item, index) => {
+        item.hidden = index !== pick;
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNorevaaRandomProduct);
+  } else {
+    initNorevaaRandomProduct();
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Norevaa featured product",
+  "tag": "section",
+  "class": "section-norevaa-featured",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Today's pick"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Kicker",
+      "default": "A Norevaa favorite"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_sample",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8,
+      "label": "Products to randomize"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#F14A1C"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FDFBC2"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Norevaa featured product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- liquid
+  assign shade_key = value | downcase | strip
+  assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/06-deep-radiance_afa6aabe-8d93-4e2a-84e7-f4bf94e86c0a.png?v=1789482397'
+  if shade_key contains 'fair'
+    assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/01-light-radiance.png?v=1789482397'
+  elsif shade_key contains 'light'
+    assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/01-light-radiance_851621c5-d93b-4f4e-aaac-4a79f6159426.png?v=1789482397'
+  elsif shade_key contains 'warm'
+    assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/03-golden-radiance.png?v=1789482397'
+  elsif shade_key contains 'natural'
+    assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/04-natural-radiance_1.png?v=1789482397'
+  elsif shade_key contains 'bronze'
+    assign shade_image = 'https://cdn.shopify.com/s/files/1/1029/9064/3549/files/05-bronze-radiance.png?v=1789482397'
+  endif
+-%}{{ shade_image }}

@@ -1,0 +1,27 @@
+{% doc %}
+  Renders a stack of landing metafield files for one viewport.
+  @param {object} field - Product metafield (custom.landing_images or custom.landing_images_desktop)
+  @param {product} product - Product used for alt text
+  @param {string} [modifier] - Viewport class suffix: mobile, desktop, or omit for all sizes
+  @example
+  {% render 'norevaa-landing-images-set', field: product.metafields.custom.landing_images, product: product, modifier: 'mobile' %}
+{% enddoc %}
+{%- liquid
+  assign landing_value = field.value
+  assign set_modifier = modifier | default: '' | strip
+  assign image_priority = 'eager'
+  if set_modifier == 'desktop'
+    assign image_priority = 'lazy'
+  endif
+-%}
+{%- if landing_value != blank -%}
+  <div class="norevaa-landing-images__set{% if set_modifier != blank %} norevaa-landing-images__set--{{ set_modifier }}{% endif %}">
+    {%- if field.type contains 'list.' -%}
+      {%- for file in landing_value -%}
+        {%- render 'norevaa-landing-image', file: file, product: product, index: forloop.index, image_priority: image_priority -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- render 'norevaa-landing-image', file: landing_value, product: product, index: 1, image_priority: image_priority -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

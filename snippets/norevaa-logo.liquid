@@ -1,0 +1,28 @@
+{% comment %}
+  Original PDF artwork, served as theme assets. No Shopify Files upload required.
+  variant: wordmark | logo (symbol with text) | icon; color: orange | yellow | ink | white.
+{% endcomment %}
+{%- liquid
+  assign logo_variant = variant | default: 'wordmark'
+  assign logo_color = color | default: 'orange'
+  assign logo_width = width | default: 180
+  assign logo_loading = loading | default: 'eager'
+  assign logo_file = 'norevaa-' | append: logo_variant | append: '-' | append: logo_color | append: '.svg'
+  case logo_variant
+    when 'logo'
+      assign logo_height = logo_width | times: 1.31 | ceil
+    when 'icon'
+      assign logo_height = logo_width
+    else
+      assign logo_height = logo_width | times: 0.177 | ceil
+  endcase
+-%}
+<img
+  src="{{ logo_file | asset_url }}"
+  alt="{% unless decorative %}Norevaa{% endunless %}"
+  class="norevaa-logo norevaa-logo--{{ logo_variant }} {{ logo_class }}"
+  width="{{ logo_width }}"
+  height="{{ logo_height }}"
+  loading="{{ logo_loading }}"
+  {% if decorative %}aria-hidden="true"{% endif %}
+>

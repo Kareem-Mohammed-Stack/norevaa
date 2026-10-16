@@ -1,0 +1,81 @@
+{%- liquid
+  assign home_active = false
+  assign all_active = false
+  assign contact_active = false
+  assign categories_active = false
+
+  if request.page_type == 'index'
+    assign home_active = true
+  endif
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign all_active = true
+  endif
+  if request.page_type == 'page' and page.handle == 'contact'
+    assign contact_active = true
+  endif
+  if request.page_type == 'collection' and collection.handle != 'all' and collection.handle != 'frontpage'
+    assign categories_active = true
+  endif
+-%}
+<li>
+  <a
+    href="{{ routes.root_url }}"
+    class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if home_active %} menu-drawer__menu-item--active{% endif %}"
+    {% if home_active %}aria-current="page"{% endif %}
+  >
+    Home
+  </a>
+</li>
+<li>
+  <details id="Details-menu-drawer-categories">
+    <summary
+      id="HeaderDrawer-categories"
+      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if categories_active %} menu-drawer__menu-item--active{% endif %}"
+    >
+      <span class="norevaa-nav__drawer-label">
+        <svg class="norevaa-nav__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="11.5" y="2" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="2" y="11.5" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+          <rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.2" fill="currentColor"></rect>
+        </svg>
+        Categories
+      </span>
+      {% render 'icon-arrow' %}
+      {% render 'icon-caret' %}
+    </summary>
+    <div
+      id="link-categories"
+      class="menu-drawer__submenu has-submenu gradient motion-reduce"
+      tabindex="-1"
+    >
+      <div class="menu-drawer__inner-submenu">
+        <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+          {% render 'icon-arrow' %}
+          Categories
+        </button>
+        <ul class="norevaa-nav__drawer-grid" role="list" tabindex="-1">
+          {% render 'norevaa-categories-menu-items', variant: 'drawer' %}
+        </ul>
+      </div>
+    </div>
+  </details>
+</li>
+<li>
+  <a
+    href="{{ routes.all_products_collection_url }}"
+    class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if all_active %} menu-drawer__menu-item--active{% endif %}"
+    {% if all_active %}aria-current="page"{% endif %}
+  >
+    All Products
+  </a>
+</li>
+<li>
+  <a
+    href="{{ pages.contact.url | default: '/pages/contact' }}"
+    class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if contact_active %} menu-drawer__menu-item--active{% endif %}"
+    {% if contact_active %}aria-current="page"{% endif %}
+  >
+    Contact
+  </a>
+</li>

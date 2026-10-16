@@ -1,0 +1,37 @@
+{% comment %}
+  Trust bar with rating, review count, and customer count.
+
+  Accepts:
+  - block: {Object} Optional block with settings
+  - rating_label: {String}
+  - reviews_text: {String}
+  - customers_text: {String}
+{% endcomment %}
+
+{%- liquid
+  assign rating_label = rating_label | default: block.settings.rating_label | default: 'Excellent'
+  assign reviews_text = reviews_text | default: block.settings.reviews_text | default: 'RATED "EXCELLENT" 14,000+ 5-STAR REVIEWS'
+  assign customers_text = customers_text | default: block.settings.customers_text | default: '200K+ HAPPY CUSTOMERS'
+-%}
+
+<div class="norevaa-trust-bar"{% if block != blank %} {{ block.shopify_attributes }}{% endif %}>
+  <div class="norevaa-trust-bar__segment norevaa-trust-bar__segment--rating">
+    <div class="norevaa-trust-bar__stars" aria-hidden="true">
+      {%- for i in (1..5) -%}
+        <svg class="norevaa-trust-bar__star" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <rect width="32" height="32" fill="#00B67A"></rect>
+          <path d="M9.20283 27L16.001 21.807L22.7972 27L20.2018 18.596L27 13.403H18.5984L16.001 5L13.4037 13.403H5L11.7982 18.596L9.20283 27Z" fill="#ffffff"></path>
+        </svg>
+      {%- endfor -%}
+    </div>
+    <span class="norevaa-trust-bar__label">{{ rating_label | escape }}</span>
+  </div>
+
+  <div class="norevaa-trust-bar__segment">
+    <span class="norevaa-trust-bar__text">{{ reviews_text | escape }}</span>
+  </div>
+
+  <div class="norevaa-trust-bar__segment">
+    <span class="norevaa-trust-bar__text">{{ customers_text | escape }}</span>
+  </div>
+</div>

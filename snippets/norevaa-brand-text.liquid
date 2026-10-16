@@ -1,0 +1,13 @@
+{% comment %}
+  Normalizes storefront text to the Norevaa brand name.
+
+  Accepts:
+  - text: {String} Text to normalize
+{% endcomment %}
+{%- liquid
+  assign normalized_text = text
+  if normalized_text != blank
+    assign normalized_text = normalized_text | replace: 'Sollora', 'Norevaa' | replace: 'SOLLORA', 'Norevaa' | replace: 'sollora', 'Norevaa'
+  endif
+-%}
+{{- normalized_text -}}

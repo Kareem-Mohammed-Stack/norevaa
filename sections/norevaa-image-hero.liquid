@@ -1,0 +1,103 @@
+{% comment %}
+  Art-directed hero. Advertising copy, reassurance text, and button graphics
+  are part of the images. The image links to the collection; no HTML overlays.
+{% endcomment %}
+{%- liquid
+  assign desktop_src = 'norevaa-hero-desktop-v1.webp' | asset_url
+  assign desktop_width = 1942
+  assign desktop_height = 809
+  assign mobile_src = 'norevaa-hero-mobile-v1.webp' | asset_url
+  assign mobile_width = 1036
+  assign mobile_height = 1518
+
+  if section.settings.desktop_image != blank
+    assign desktop_src = section.settings.desktop_image | image_url: width: 2400
+    assign desktop_width = section.settings.desktop_image.width
+    assign desktop_height = section.settings.desktop_image.height
+    assign mobile_src = desktop_src
+    assign mobile_width = desktop_width
+    assign mobile_height = desktop_height
+  endif
+  if section.settings.mobile_image != blank
+    assign mobile_src = section.settings.mobile_image | image_url: width: 1200
+    assign mobile_width = section.settings.mobile_image.width
+    assign mobile_height = section.settings.mobile_image.height
+  endif
+-%}
+
+{% style %}
+  #shopify-section-{{ section.id }} .norevaa-image-hero {
+    display: block;
+    width: 100%;
+    margin: 0;
+    line-height: 0;
+    background: #f4ede1;
+  }
+  #shopify-section-{{ section.id }} .norevaa-image-hero picture,
+  #shopify-section-{{ section.id }} .norevaa-image-hero img {
+    display: block;
+    width: 100%;
+  }
+  #shopify-section-{{ section.id }} .norevaa-image-hero img {
+    height: auto;
+  }
+  #shopify-section-{{ section.id }} a.norevaa-image-hero:focus-visible {
+    outline: 3px solid #100f0d;
+    outline-offset: -3px;
+  }
+{% endstyle %}
+
+{%- capture hero_picture -%}
+  <picture>
+    <source
+      media="(max-width: 749px)"
+      srcset="{{ mobile_src }}"
+      width="{{ mobile_width }}"
+      height="{{ mobile_height }}"
+    >
+    <img
+      src="{{ desktop_src }}"
+      alt="{{ section.settings.image_alt | escape }}"
+      width="{{ desktop_width }}"
+      height="{{ desktop_height }}"
+      loading="eager"
+      fetchpriority="high"
+    >
+  </picture>
+{%- endcapture -%}
+
+{%- if section.settings.link != blank -%}
+  <a class="norevaa-image-hero" href="{{ section.settings.link }}">{{ hero_picture }}</a>
+{%- else -%}
+  <div class="norevaa-image-hero">{{ hero_picture }}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Norevaa image hero",
+  "tag": "section",
+  "class": "section-norevaa-hero",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Desktop and mobile Norevaa banners are included. All visible copy and button graphics are part of the artwork. The entire banner follows the link below."
+    },
+    { "type": "image_picker", "id": "desktop_image", "label": "Desktop banner" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile banner" },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Banner link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description",
+      "default": "Norevaa / The Everyday Edit. Great finds. Better everyday. Thoughtful picks for home, beauty & tech. Shop all. Explore the edit. Secure checkout. Customer care."
+    }
+  ],
+  "presets": [{ "name": "Norevaa image hero" }]
+}
+{% endschema %}

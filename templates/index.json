@@ -1,0 +1,545 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "8501c1ae-8c44-4ae6-9462-f5b4f385fe40": {
+      "type": "norevaa-image-hero",
+      "settings": {
+        "link": "shopify://collections/all",
+        "image_alt": "Norevaa / The Everyday Edit. Great finds. Better everyday. Thoughtful picks for home, beauty & tech. Shop all. Explore the edit. Secure checkout. Customer care."
+      }
+    },
+    "featured_collections_hero": {
+      "type": "norevaa-collection-cards",
+      "blocks": {
+        "collection_best_sellers": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "best-sellers"
+          }
+        },
+        "collection_new_arrivals": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "new-arrivals"
+          }
+        },
+        "collection_home_kitchen": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "home-kitchen"
+          }
+        },
+        "collection_beauty": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "beauty"
+          }
+        },
+        "collection_tech": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "tech"
+          }
+        },
+        "collection_pets": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "pets"
+          }
+        }
+      },
+      "block_order": [
+        "collection_best_sellers",
+        "collection_new_arrivals",
+        "collection_home_kitchen",
+        "collection_beauty",
+        "collection_tech",
+        "collection_pets"
+      ],
+      "name": "Featured collections",
+      "settings": {
+        "eyebrow": "Shop by category",
+        "title": "Explore the store",
+        "subtitle": "Home, beauty, family, and everyday essentials — curated.",
+        "columns_desktop": 3,
+        "eyebrow_color": "#F14A1C",
+        "gradient_start": "#FF7A45",
+        "gradient_end": "#E03A12",
+        "color_scheme": "background-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "norevaa_best_sellers": {
+      "type": "norevaa-best-sellers",
+      "name": "Best sellers",
+      "settings": {
+        "eyebrow": "Customer favorites",
+        "title": "Best sellers",
+        "subtitle": "The pieces people keep coming back for.",
+        "collection": "best-sellers",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "eyebrow_color": "#F14A1C",
+        "color_scheme": "background-1",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "norevaa_featured_product": {
+      "type": "norevaa-featured-product",
+      "name": "Featured product",
+      "settings": {
+        "eyebrow": "Today's pick",
+        "title": "A Norevaa favorite",
+        "collection": "best-sellers",
+        "products_to_sample": 8,
+        "eyebrow_color": "#F14A1C",
+        "background": "#FDFBC2",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "norevaa_testimonials": {
+      "type": "norevaa-testimonials",
+      "name": "Testimonials",
+      "blocks": {
+        "review_maya": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Quieter, faster, done.",
+            "quote": "The hair dryer is quieter than my old one and actually finishes in half the time. Packed well and showed up in two days.",
+            "name": "Maya L.",
+            "location": "Austin, TX"
+          }
+        },
+        "review_jordan": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Using it at my desk now",
+            "quote": "Bought the neck pillow for a long drive. The heat and massage are legit. It lives on my office chair now.",
+            "name": "Jordan P.",
+            "location": "Denver, CO"
+          }
+        },
+        "review_priya": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Survived the golden retriever",
+            "quote": "The pet toys lasted more than a week with my golden, which is a first. Already ordered another set.",
+            "name": "Priya S.",
+            "location": "Seattle, WA"
+          }
+        },
+        "review_chris": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Clearer than I expected",
+            "quote": "Hearing aids were easy to pair and the sound is clearer than I expected at this price. No fuss setup.",
+            "name": "Chris M.",
+            "location": "Chicago, IL"
+          }
+        },
+        "review_elena": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Looks like the photos",
+            "quote": "Kitchen piece actually matches the listing. No cheap plastic smell, and it works the way they said it would.",
+            "name": "Elena V.",
+            "location": "Miami, FL"
+          }
+        },
+        "review_sam": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Saved my mornings",
+            "quote": "The straightening comb is the first one that doesn't snag. Battery lasts through the week if I charge Sunday night.",
+            "name": "Sam K.",
+            "location": "Portland, OR"
+          }
+        },
+        "review_aisha": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Care actually answered",
+            "quote": "I asked about sizing before I bought and got a same-day reply. The product itself feels solid, not gimmicky.",
+            "name": "Aisha R.",
+            "location": "Brooklyn, NY"
+          }
+        },
+        "review_luke": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "headline": "Better than the price suggests",
+            "quote": "Heavier in a good way, finishes are clean, and I already gifted a second one. This is staying in the rotation.",
+            "name": "Luke H.",
+            "location": "Phoenix, AZ"
+          }
+        }
+      },
+      "block_order": [
+        "review_maya",
+        "review_jordan",
+        "review_priya",
+        "review_chris",
+        "review_elena",
+        "review_sam",
+        "review_aisha",
+        "review_luke"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "title": "Loved by customers",
+        "subtitle": "Real notes from people who shop with us.",
+        "verified_label": "Verified Buyer",
+        "eyebrow_color": "#F14A1C",
+        "star_color": "#E4B429",
+        "speed": 42,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "norevaa_faq": {
+      "type": "norevaa-faq",
+      "name": "FAQ",
+      "blocks": {
+        "faq_shipping": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Shipping takes 3–5 days only. You will get a tracking link as soon as your order ships.</p>"
+          }
+        },
+        "faq_returns": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>If something is not right, you have 14 days from delivery to start a return. Items should be unused and in original packaging. We will send a prepaid label for eligible returns.</p>"
+          }
+        },
+        "faq_quality": {
+          "type": "question",
+          "settings": {
+            "question": "Are Norevaa products the real listing photos?",
+            "answer": "<p>Yes. What you see is what ships. We curate everyday home, beauty, tech, and pet pieces and reject listings that do not match the photos or the specs.</p>"
+          }
+        },
+        "faq_international": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes, we ship to most countries. Duties and taxes may apply on arrival depending on local rules. Checkout shows the available shipping methods for your address.</p>"
+          }
+        },
+        "faq_track": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>We email a tracking number when your order ships. You can also find it under your account orders, or write us at info@ with your order number.</p>"
+          }
+        },
+        "faq_payment": {
+          "type": "question",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>Visa, Mastercard, PayPal, Apple Pay, Google Pay, and Shop Pay. Checkout is encrypted, and we never store your full card details on our servers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_shipping",
+        "faq_returns",
+        "faq_quality",
+        "faq_international",
+        "faq_track",
+        "faq_payment"
+      ],
+      "settings": {
+        "eyebrow": "Need a hand",
+        "title": "Frequently asked questions",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "color_scheme": "background-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "962d8799-4c96-4dff-a9b1-1d205810a85c": {
+      "type": "lumin-grids",
+      "disabled": true,
+      "settings": {
+        "video_border": 0,
+        "zoom_hover": true,
+        "loading_color": "#f2f2f2",
+        "grid_gap": 8,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 36,
+        "margin_top": 0,
+        "margin_bottom": 40
+      }
+    },
+    "c18aac23-6734-44b2-9bac-a12c89451461": {
+      "type": "rich-text",
+      "blocks": {
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-heading-1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Product Reviews and Ratings",
+            "heading_size": "h1"
+          }
+        },
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Display customer reviews and ratings to highlight the experiences of previous buyers. Make sure to include star ratings, written reviews, and the option for visitors to leave their feedback.</p>"
+          }
+        },
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-button-1": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-heading-1",
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-text-1",
+        "template--20863348703538__c18aac23-6734-44b2-9bac-a12c89451461-button-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 68,
+        "padding_bottom": 0
+      }
+    },
+    "ce80fbd5-16e8-4f22-b171-7b093ecf87a6": {
+      "type": "lumin-grids",
+      "blocks": {
+        "template--21513975202099__ce80fbd5-16e8-4f22-b171-7b093ecf87a6-text-1": {
+          "type": "text",
+          "settings": {
+            "large_up_hide": false,
+            "grid_width_desktop": "25",
+            "medium_hide": false,
+            "grid_width_tablet": "25",
+            "small_hide": false,
+            "show_border": false,
+            "border_color": "#eeeeee",
+            "padding_size": 24,
+            "padding_size_mobile": 20,
+            "padding_left_mobile": 20,
+            "text_border": 0,
+            "bg_color": "#ffffff",
+            "icon_size": 50,
+            "icon_corner": 100,
+            "head": "★★★★★",
+            "use_body_font": false,
+            "head_color": "#B8320C",
+            "head_size_d": 18,
+            "head_size_m": 18,
+            "margin_bottom": 15,
+            "subtitle": "<p><strong>Love it so much -  </strong>\"Here you could write the review and opinion from the person above.\"<em><strong>-Sofia R.</strong></em></p>",
+            "text_color": "#100F0D",
+            "text_size_d": 16,
+            "text_size_m": 14,
+            "button-text": "",
+            "show_secondary": false,
+            "button_link": "",
+            "image_content_position": "middle-center",
+            "desktop_content_alignment": "center",
+            "grid-url": ""
+          }
+        },
+        "f44cb807-4839-42d1-b7ef-213b67d51316": {
+          "type": "text",
+          "settings": {
+            "large_up_hide": false,
+            "grid_width_desktop": "25",
+            "medium_hide": false,
+            "grid_width_tablet": "25",
+            "small_hide": false,
+            "show_border": false,
+            "border_color": "#eeeeee",
+            "padding_size": 24,
+            "padding_size_mobile": 20,
+            "padding_left_mobile": 20,
+            "text_border": 0,
+            "bg_color": "#ffffff",
+            "icon_size": 50,
+            "icon_corner": 100,
+            "head": "★★★★★",
+            "use_body_font": false,
+            "head_color": "#B8320C",
+            "head_size_d": 18,
+            "head_size_m": 18,
+            "margin_bottom": 15,
+            "subtitle": "<p><strong>Perfect! - </strong>\"Here you could write the review and opinion from the person above.\"<em><strong>-Marta K.</strong></em></p>",
+            "text_color": "#100F0D",
+            "text_size_d": 16,
+            "text_size_m": 14,
+            "button-text": "",
+            "show_secondary": false,
+            "button_link": "",
+            "image_content_position": "middle-center",
+            "desktop_content_alignment": "center",
+            "grid-url": ""
+          }
+        },
+        "7d27a2d2-446b-41e3-8e1b-cc0e052b52d9": {
+          "type": "text",
+          "settings": {
+            "large_up_hide": false,
+            "grid_width_desktop": "25",
+            "medium_hide": false,
+            "grid_width_tablet": "25",
+            "small_hide": false,
+            "show_border": false,
+            "border_color": "#eeeeee",
+            "padding_size": 24,
+            "padding_size_mobile": 20,
+            "padding_left_mobile": 20,
+            "text_border": 0,
+            "bg_color": "#ffffff",
+            "icon_size": 50,
+            "icon_corner": 100,
+            "head": "★★★★★",
+            "use_body_font": false,
+            "head_color": "#B8320C",
+            "head_size_d": 18,
+            "head_size_m": 18,
+            "margin_bottom": 15,
+            "subtitle": "<p><strong>Exceeded my expectations! -  </strong>\"Here you could write the review and opinion from the person above.\"<em><strong>-Sara J.</strong></em></p>",
+            "text_color": "#100F0D",
+            "text_size_d": 16,
+            "text_size_m": 14,
+            "button-text": "",
+            "show_secondary": false,
+            "button_link": "",
+            "image_content_position": "middle-center",
+            "desktop_content_alignment": "center",
+            "grid-url": ""
+          }
+        },
+        "074430d7-324d-41c4-9f12-75e94373ea0f": {
+          "type": "text",
+          "settings": {
+            "large_up_hide": false,
+            "grid_width_desktop": "25",
+            "medium_hide": false,
+            "grid_width_tablet": "25",
+            "small_hide": false,
+            "show_border": false,
+            "border_color": "#eeeeee",
+            "padding_size": 24,
+            "padding_size_mobile": 20,
+            "padding_left_mobile": 20,
+            "text_border": 0,
+            "bg_color": "#ffffff",
+            "icon_size": 50,
+            "icon_corner": 100,
+            "head": "★★★★★",
+            "use_body_font": false,
+            "head_color": "#B8320C",
+            "head_size_d": 18,
+            "head_size_m": 18,
+            "margin_bottom": 15,
+            "subtitle": "<p><strong>Highly recommended </strong>- <strong> </strong>\"Here you could write the review and opinion from the person above.\"<em><strong>-Wendy W.</strong></em></p>",
+            "text_color": "#100F0D",
+            "text_size_d": 16,
+            "text_size_m": 14,
+            "button-text": "",
+            "show_secondary": false,
+            "button_link": "",
+            "image_content_position": "middle-center",
+            "desktop_content_alignment": "center",
+            "grid-url": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--21513975202099__ce80fbd5-16e8-4f22-b171-7b093ecf87a6-text-1",
+        "f44cb807-4839-42d1-b7ef-213b67d51316",
+        "7d27a2d2-446b-41e3-8e1b-cc0e052b52d9",
+        "074430d7-324d-41c4-9f12-75e94373ea0f"
+      ],
+      "disabled": true,
+      "settings": {
+        "video_border": 6,
+        "zoom_hover": true,
+        "loading_color": "#f2f2f2",
+        "grid_gap": 8,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "margin_top": 0,
+        "margin_bottom": 36
+      }
+    },
+    "6b53f861-3aae-4cc4-a699-aca63db5c942": {
+      "type": "timer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "accent-2",
+        "layout": "grid",
+        "show_border": false,
+        "video_border": 6,
+        "first_text": "Shop our best deals for",
+        "third_text": "Offers ends in",
+        "small_text": 16,
+        "small_text_mb": 16,
+        "second_text": "BLACK FRIDAY",
+        "big_text": 28,
+        "big_text_mb": 16,
+        "url": "#",
+        "timer": "10/31/2024 23:20",
+        "timer_days": "D",
+        "timer_text": 16,
+        "timer_text_mb": 16,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "margin_top": 32,
+        "margin_bottom": 32
+      }
+    }
+  },
+  "order": [
+    "8501c1ae-8c44-4ae6-9462-f5b4f385fe40",
+    "featured_collections_hero",
+    "norevaa_best_sellers",
+    "norevaa_featured_product",
+    "norevaa_testimonials",
+    "norevaa_faq",
+    "962d8799-4c96-4dff-a9b1-1d205810a85c",
+    "c18aac23-6734-44b2-9bac-a12c89451461",
+    "ce80fbd5-16e8-4f22-b171-7b093ecf87a6",
+    "6b53f861-3aae-4cc4-a699-aca63db5c942"
+  ]
+}

@@ -1,0 +1,90 @@
+{% comment %}
+  Renders dynamic Shopify collections for Norevaa navigation menus.
+
+  Accepts:
+  - variant: {String} 'mega' for desktop mega menu, 'drawer' for mobile drawer
+{% endcomment %}
+
+{%- liquid
+  assign menu_variant = variant | default: 'mega'
+  assign sorted_collections = collections | sort: 'title'
+-%}
+
+{%- for category in sorted_collections -%}
+  {%- if category.handle == 'frontpage' or category.handle == 'all' -%}
+    {%- continue -%}
+  {%- endif -%}
+
+  {%- liquid
+    assign category_image = category.featured_image
+    if category_image == blank and category.products_count > 0
+      assign category_image = category.products.first.featured_image
+    endif
+    assign category_alt = category.title | escape
+    if category_image != blank and category_image.alt != blank
+      assign category_alt = category_image.alt | escape
+    endif
+    assign is_active = false
+    if request.page_type == 'collection' and collection.handle == category.handle
+      assign is_active = true
+    endif
+  -%}
+
+  {%- if menu_variant == 'mega' -%}
+    <li class="norevaa-nav__mega-item">
+      <a
+        class="norevaa-nav__mega-card{% if is_active %} is-active{% endif %}"
+        href="{{ category.url }}"
+        {% if is_active %}aria-current="page"{% endif %}
+      >
+        <span class="norevaa-nav__mega-media">
+          {%- if category_image -%}
+            {{
+              category_image
+              | image_url: width: 640
+              | image_tag:
+                widths: '180, 360, 640',
+                sizes: '(min-width: 990px) 180px, 120px',
+                alt: category_alt,
+                class: 'norevaa-nav__mega-image',
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            <span class="norevaa-nav__mega-placeholder" aria-hidden="true">
+              {{ category.title | strip | slice: 0, 1 | upcase }}
+            </span>
+          {%- endif -%}
+        </span>
+        <span class="norevaa-nav__mega-name">{{ category.title | escape }}</span>
+      </a>
+    </li>
+  {%- else -%}
+    <li class="norevaa-nav__drawer-item">
+      <a
+        class="norevaa-nav__drawer-card{% if is_active %} is-active{% endif %}"
+        href="{{ category.url }}"
+        {% if is_active %}aria-current="page"{% endif %}
+      >
+        <span class="norevaa-nav__drawer-media">
+          {%- if category_image -%}
+            {{
+              category_image
+              | image_url: width: 360
+              | image_tag:
+                widths: '165, 330, 360',
+                sizes: '(min-width: 750px) 140px, 45vw',
+                alt: category_alt,
+                class: 'norevaa-nav__drawer-image',
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            <span class="norevaa-nav__drawer-placeholder" aria-hidden="true">
+              {{ category.title | strip | slice: 0, 1 | upcase }}
+            </span>
+          {%- endif -%}
+        </span>
+        <span class="norevaa-nav__drawer-name">{{ category.title | escape }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,35 @@
+{% doc %}
+  Renders one landing metafield file as a full-width stacked image.
+  @param {object} file - File or image from a landing metafield
+  @param {product} product - Product used for alt text
+  @param {number} [index] - 1-based image index
+  @param {string} [image_priority] - Use 'lazy' to skip eager loading on the first image
+  @example
+  {% render 'norevaa-landing-image', file: file, product: product, index: forloop.index %}
+{% enddoc %}
+{%- liquid
+  assign landing_image = nil
+  if file.preview_image
+    assign landing_image = file.preview_image
+  elsif file != blank
+    assign landing_image = file
+  endif
+  assign image_loading = 'lazy'
+  if index == 1 and image_priority != 'lazy'
+    assign image_loading = 'eager'
+  endif
+-%}
+{%- if landing_image != blank -%}
+  <figure class="norevaa-landing-images__item">
+    {{
+      landing_image
+      | image_url: width: 2400
+      | image_tag:
+        class: 'norevaa-landing-images__image',
+        loading: image_loading,
+        widths: '750, 1100, 1500, 2000, 2400',
+        sizes: '100vw',
+        alt: product.title
+    }}
+  </figure>
+{%- endif -%}
